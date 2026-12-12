@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dibyendu Chatterjee | Microsoft 365 Solutions Architect</title>
+<meta name="description" content="Dibyendu Chatterjee: Microsoft 365, SharePoint and Power Platform solutions architect with 12+ years of experience in digital workplace services.">
+<style>
+  :root {
+    --bg: #0b0f17; --bg2: #111827; --card: #151c2b; --line: #243045;
+    --text: #e6eaf2; --muted: #95a1b8; --accent: #4cc2ff; --accent2: #7c8cff; --ok: #3ddc97;
+    --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,15,23,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 700; text-decoration: none; color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  nav ul a:hover { color: var(--text); }
+
+  /* hero */
+  #hero { padding: 110px 0 70px; position: relative; overflow: hidden; }
+  #hero::before { content: ""; position: absolute; width: 620px; height: 620px; right: -180px; top: -160px;
+    background: radial-gradient(circle, rgba(76,194,255,.18), transparent 65%); pointer-events: none; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--ok);
+    border: 1px solid rgba(61,220,151,.35); padding: 5px 12px; border-radius: 999px; }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(61,220,151,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,151,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); } }
+  .role { font-family: var(--mono); color: var(--accent); margin: 22px 0 6px; font-size: 15px; }
+  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.05; margin: 0 0 20px; letter-spacing: -1.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tag { font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: var(--bg2); border: 1px solid var(--line); padding: 4px 10px; border-radius: 6px; }
+  .intro { max-width: 640px; color: var(--muted); font-size: 18px; margin: 0 0 30px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: #04121c; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { background: var(--bg2); }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 40px; }
+  .stat { padding: 26px 22px; background: var(--bg2); border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .num { font-size: 40px; font-weight: 800; letter-spacing: -1px; color: var(--text); }
+  .num span { color: var(--accent); }
+  .stat p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+  /* sections */
+  section { padding: 80px 0; }
+  .label { font-family: var(--mono); color: var(--accent); font-size: 14px; margin-bottom: 8px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 36px; letter-spacing: -.5px; }
+
+  /* projects */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card .n { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+  .card h3 { margin: 8px 0 10px; font-size: 21px; }
+  .card p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  .card .tags { margin: 0; }
+
+  /* timeline */
+  .timeline { border-left: 2px solid var(--line); margin-left: 8px; }
+  .item { position: relative; padding: 0 0 38px 30px; }
+  .item::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .item .when { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .item h3 { margin: 4px 0 2px; font-size: 19px; }
+  .item .org { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+  .item ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .item li { margin-bottom: 4px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skills .card h3 { font-family: var(--mono); font-size: 15px; color: var(--accent); font-weight: 500; margin-top: 0; }
+  .certs { margin-top: 24px; }
+  .certs li { color: var(--muted); margin-bottom: 6px; }
+
+  /* contact */
+  #contact { text-align: center; }
+  #contact .intro { margin: 0 auto 28px; }
+  .links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 13px; text-align: center; font-family: var(--mono); }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .badge i { animation: none; } }
+
+  @media (max-width: 760px) {
+    nav ul { gap: 14px; } nav ul li.hide-sm { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; } .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .grid, .skills { grid-template-columns: 1fr; }
+    #hero { padding-top: 70px; } section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#hero">DC_</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="wrap">
+    <span class="badge"><i></i>Open to new roles · Relocating within BC</span>
+    <p class="role">Microsoft 365 Solutions Architect · Digital Workplace</p>
+    <h1>Dibyendu Chatterjee</h1>
+    <div class="tags">
+      <span class="tag">SharePoint</span><span class="tag">Microsoft 365</span><span class="tag">Copilot &amp; AI agents</span>
+      <span class="tag">Power Platform</span><span class="tag">Purview</span><span class="tag">Entra ID</span><span class="tag">Azure</span>
+    </div>
+    <p class="intro">I design, secure and run the Microsoft 365 services people use every day: SharePoint, Teams, OneDrive and Exchange. Over 12 years I've moved organizations from on-premises SharePoint farms to the cloud, built governance and security that holds up, and recently started putting AI agents to work inside Teams.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="mailto:chatterjeedibyendu85@gmail.com">Email me</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-to="12">0<span>+</span></div><p>years in Microsoft collaboration</p></div>
+    <div class="stat"><div class="num" data-to="25">0<span>%</span></div><p>Azure cloud spend reduced</p></div>
+    <div class="stat"><div class="num" data-to="4">0</div><p>SharePoint generations managed, 2013 to Online</p></div>
+    <div class="stat"><div class="num" data-to="4">0</div><p>Microsoft certifications and exams</p></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="label">01 — Selected work</div>
+    <h2>Things I've built</h2>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="n">/01</div>
+        <h3>AI chatbot agents in Teams</h3>
+        <p>AI chatbot agents connected to SharePoint document libraries and delivered in Teams, so staff get answers from their own documents where they already work.</p>
+        <div class="tags"><span class="tag">AI agents</span><span class="tag">SharePoint</span><span class="tag">Teams</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="n">/02</div>
+        <h3>Vendor purchase-order app</h3>
+        <p>A shopping-cart style ordering app for vendor purchase orders, with multi-level approvals built in Power Automate.</p>
+        <div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">SharePoint lists</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="n">/03</div>
+        <h3>Automatic document tagging</h3>
+        <p>Used Microsoft Syntex to classify and tag legacy documents, improving information governance and making years of old content findable.</p>
+        <div class="tags"><span class="tag">Microsoft Syntex</span><span class="tag">Information governance</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="n">/04</div>
+        <h3>Azure cost optimization</h3>
+        <p>Analyzed Azure resource utilization for an enterprise client and put data-driven optimizations in place that cut cloud spend by 25%.</p>
+        <div class="tags"><span class="tag">Azure</span><span class="tag">Cost management</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background: var(--bg2);">
+  <div class="wrap">
+    <div class="label">02 — The journey</div>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="item reveal">
+        <div class="when">Mar 2025 — Present</div>
+        <h3>SharePoint / Microsoft 365 Analyst</h3>
+        <div class="org">Carrier Sekani Family Services · Prince George, BC</div>
+        <ul>
+          <li>Own the SharePoint and Teams collaboration environment across the organization.</li>
+          <li>Run SharePoint 2013, 2016 and 2019 farms alongside SharePoint Online.</li>
+          <li>Built AI agents, Power Apps workflows and Power BI dashboards; train and support staff.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Apr 2022 — Feb 2025</div>
+        <h3>SharePoint &amp; Power Platform Engineer</h3>
+        <div class="org">Tech Mahindra, client Ernst &amp; Young · Remote</div>
+        <ul>
+          <li>Cut Azure cloud spend by 25% through utilization analysis.</li>
+          <li>Designed intranet sites and permission models for business departments.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Feb 2022 — Apr 2022</div>
+        <h3>SharePoint &amp; IT Systems Administrator (contract)</h3>
+        <div class="org">Orlando Corporation; Quantum Lifecycle Partners · Ontario</div>
+        <ul>
+          <li>Global Administrator for SharePoint and Microsoft 365; Intune, IAM and DLP policies.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Dec 2018 — Jan 2022</div>
+        <h3>Deputy Manager, Cloud Specialist</h3>
+        <div class="org">Grasim Industries (Aditya Birla Group) · Mumbai</div>
+        <ul>
+          <li>Owned the SharePoint and Microsoft 365 service, licensing and provisioning.</li>
+          <li>Rolled out MFA, Conditional Access and DLP across Microsoft 365.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Jun 2016 — Mar 2018</div>
+        <h3>SharePoint Administrator</h3>
+        <div class="org">Lumen21 · Navi Mumbai</div>
+        <ul><li>Office 365 administration and migration from on-premises Exchange to Exchange Online.</li></ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Nov 2013 — Jun 2016</div>
+        <h3>Technical Consultant</h3>
+        <div class="org">Wipro · Navi Mumbai</div>
+        <ul><li>SharePoint farm installs, upgrades, patching, backup and disaster recovery.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label">03 — Toolkit</div>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card reveal"><h3>// platforms</h3><div class="tags"><span class="tag">SharePoint Online &amp; Server</span><span class="tag">Teams</span><span class="tag">OneDrive</span><span class="tag">Exchange Online</span><span class="tag">Copilot</span><span class="tag">Syntex</span><span class="tag">Project Online</span></div></div>
+      <div class="card reveal"><h3>// security &amp; governance</h3><div class="tags"><span class="tag">Purview</span><span class="tag">DLP</span><span class="tag">Entra ID</span><span class="tag">Conditional Access</span><span class="tag">MFA</span><span class="tag">Intune</span><span class="tag">RBAC</span></div></div>
+      <div class="card reveal"><h3>// automation &amp; data</h3><div class="tags"><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Power BI</span><span class="tag">PowerShell</span><span class="tag">SPFx</span><span class="tag">TypeScript</span></div></div>
+      <div class="card reveal"><h3>// cloud</h3><div class="tags"><span class="tag">Azure architecture</span><span class="tag">Azure infrastructure</span><span class="tag">Cost optimization</span></div></div>
+    </div>
+    <ul class="certs reveal">
+      <li>Microsoft Certified: Power Platform Fundamentals (PL-900), 2025</li>
+      <li>Microsoft Certified Professional, 2018</li>
+      <li>Exam AZ-301: Microsoft Azure Architect Design, 2020</li>
+      <li>Exam 70-533: Implementing Microsoft Azure Infrastructure Solutions, 2018</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" style="background: var(--bg2);">
+  <div class="wrap">
+    <div class="label">04 — Get in touch</div>
+    <h2>Let's talk</h2>
+    <p class="intro">I'm open to Microsoft 365 architecture and digital workplace roles in British Columbia. The fastest way to reach me is email.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:chatterjeedibyendu85@gmail.com">chatterjeedibyendu85@gmail.com</a>
+      <!-- Add your profile URLs, then remove these comment markers:
+      <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/chatterjeedibyendu85" target="_blank" rel="noopener">GitHub</a>
+      -->
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Dibyendu Chatterjee · Built by hand, hosted on GitHub Pages</footer>
+
+<script>
+  // Reveal sections as they scroll into view
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Count-up stats
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.num').forEach(el => {
+        const to = +el.dataset.to, suffix = el.querySelector('span') ? el.querySelector('span').outerHTML : '';
+        if (reduce) { el.innerHTML = to + suffix; return; }
+        let start = null;
+        const step = (t) => {
+          if (!start) start = t;
+          const p = Math.min((t - start) / 1200, 1);
+          el.innerHTML = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      counters.unobserve(e.target);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stats').forEach(el => counters.observe(el));
+</script>
+</body>
+</html>
