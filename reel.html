@@ -11,6 +11,7 @@
 </head>
 <body>
 <canvas id="c" width="1280" height="720"></canvas>
+<script src="susyah.js"></script>
 <script>
 const W = 1280, H = 720;
 const cv = document.getElementById('c');
@@ -121,7 +122,7 @@ function intro(t) {
   T('Microsoft 365 Solutions Architect · Digital Workplace', 100, 395, { s: 28, c: C.muted, a: p2 });
   const tags = ['SharePoint', 'Microsoft 365', 'Copilot & AI agents', 'Power Platform', 'Purview', 'Entra ID', 'Azure'];
   let x = 100; tags.forEach((s, i) => { x += chip(s, x, 440, prog(t, 2 + i * .25, .5)) + 10; });
-  T('8 projects · 12+ years · 6 roles', 100, 540, { s: 22, c: C.text, a: prog(t, 4, 1) });
+  T('9 projects · 12+ years · 6 roles', 100, 540, { s: 22, c: C.text, a: prog(t, 4, 1) });
 }
 
 function siteTour(t, d) {
@@ -350,6 +351,40 @@ function outro(t) {
   T('Open to roles in North Vancouver and Victoria, BC', W / 2, 580, { s: 18, c: C.muted, al: 'center', a: prog(t, 3, .8) });
 }
 
+// ---------- Sus Yah intranet (real screenshots of my designs) ----------
+const SY = [
+  ['home-hero', 'Home: personal greeting, one search box, "Your day" and service status'],
+  ['home-ineed', '"I need to…": apps, helpdesks and forms in one place'],
+  ['help', 'Help Centre: one set of answers for search and the Ask Sus Yah assistant'],
+  ['mysites', 'My Sites: every site request tracked from plan to ready'],
+  ['request', 'Request a site: a guided five-step form'],
+  ['admin', 'Sites admin: requests, open IT tasks and files migrated'],
+  ['forum', 'Forum: staff posts, shout-outs and events']
+];
+const SYIMG = {};
+SY.forEach(([k]) => { const im = new Image(); im.src = (window.SUSYAH_IMGS || {})[k] || ''; SYIMG[k] = im; });
+const SY_PER = 2.6;
+function susyah(t) {
+  const a = prog(t, 0, .5);
+  T('/★ · Carrier Sekani Family Services · 2025–now', 70, 78, { s: 17, f: MONO, c: C.accent, a });
+  T('Sus Yah: the staff intranet I designed', 70, 128, { s: 42, w: 700, a });
+  const lt = t - .8; if (lt < 0) return;
+  const i = Math.min(SY.length - 1, Math.floor(lt / SY_PER)), st = lt - i * SY_PER;
+  const im = SYIMG[SY[i][0]];
+  const fa = Math.min(clamp(st / .35), clamp((SY_PER - st) / .35));
+  if (im && im.complete && im.naturalWidth) {
+    const bw = 1100, bh = 440, sc = Math.min(bw / im.naturalWidth, bh / im.naturalHeight) * (1 + .035 * st / SY_PER);
+    const w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+    const x = (W - w) / 2, y = 160 + (bh - h) / 2 + 10;
+    ctx.save(); ctx.globalAlpha *= fa; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40;
+    ctx.drawImage(im, x, y, w, h); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= fa; rr(x, y, w, h, 6, null, 'rgba(76,194,255,0.35)', 1); ctx.restore();
+  }
+  T(SY[i][1], W / 2, 652, { s: 20, al: 'center', a: fa });
+  T(`${i + 1} / ${SY.length}`, 1210, 128, { s: 16, f: MONO, c: C.muted, al: 'right', a });
+  T('Real screens from my design mock-ups · example data', W / 2, 682, { s: 13, f: MONO, c: C.muted, al: 'center', a: a * .9 });
+}
+
 const P = [
   { n: 1, card: 1, where: 'Carrier Sekani Family Services · 2025–now', title: 'SharePoint cloud migration', diagram: dMigration,
     stat: { v: 5, suf: '+ TB', label: 'moved from on-premises farms to SharePoint Online' },
@@ -379,10 +414,11 @@ const P = [
 
 const SCENES = [
   { d: 7, f: intro },
-  { d: 8, f: siteTour },
+  { d: 6, f: siteTour },
+  { d: .8 + SY.length * SY_PER + .2, f: susyah },
   ...P.map(p => ({ d: p.card ? 11 : 9.5, f: project(p) })),
-  { d: 10, f: timeline },
-  { d: 8, f: outro }
+  { d: 8, f: timeline },
+  { d: 7, f: outro }
 ];
 const TOTAL = SCENES.reduce((s, x) => s + x.d, 0);
 
@@ -426,7 +462,7 @@ cv.addEventListener('click', () => {
   else { playing = true; last = null; requestAnimationFrame(tick); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { playing = false; drawPlay('Paused · click to resume'); } });
-site.onload = () => document.fonts.ready.then(() => { frame(1.6); drawPlay('Watch: 8 projects in 2 minutes'); });
+site.onload = () => document.fonts.ready.then(() => { frame(1.6); drawPlay('Watch: 9 projects in about 2 minutes'); });
 </script>
 </body>
 </html>
