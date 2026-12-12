@@ -77,6 +77,10 @@
   .item .org { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
   .item ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
   .item li { margin-bottom: 4px; }
+  .item .ctx { color: var(--text); font-size: 15px; margin: 0 0 10px; max-width: 72ch; }
+  .item li { margin-bottom: 8px; line-height: 1.55; }
+  .item .tags { margin-top: 12px; }
+  .now { font-size: 11px; color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 1px 8px; margin-left: 8px; }
 
   /* skills */
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -215,70 +219,82 @@
     <h2>Experience</h2>
     <div class="timeline">
       <div class="item reveal">
-        <div class="when">Mar 2025 — Present</div>
+        <div class="when">Mar 2025 — Present <span class="now">NOW</span></div>
         <h3>SharePoint / Microsoft 365 Analyst</h3>
         <div class="org">Carrier Sekani Family Services · Prince George, BC</div>
+        <p class="ctx">Sole owner of SharePoint, Teams and Microsoft 365 for a 500+ staff family and community services organization in northern BC, reporting to IT leadership.</p>
         <ul>
-          <li>Sole owner of SharePoint, Teams and Microsoft 365 for 500+ staff; designed the Sus Yah staff intranet.</li>
-          <li>Migrated 5+ TB to SharePoint Online and rolled out Microsoft 365 Copilot to 100+ users with Purview labels, DLP and retention.</li>
-          <li>Built Copilot Studio agents in Teams and a Power Apps purchase-order system that made approvals 75%+ faster.</li>
-          <li>Leading a Claude Code project to automate onboarding and offboarding; a Power Automate onboarding workflow cut turnaround by 35%.</li>
+          <li>Planned and led the migration of 5+ TB from on-premises SharePoint 2013, 2016 and 2019 farms to SharePoint Online, moving the whole organization to the cloud with a mix of migration tools.</li>
+          <li>Prepared the tenant for Microsoft 365 Copilot by cleaning up oversharing and putting Purview sensitivity labels, DLP and retention in place, then rolled Copilot out to 100+ users with training and adoption sessions.</li>
+          <li>Designed the Sus Yah staff intranet and built Copilot Studio agents in Teams that answer HR and policy questions, handle common IT help desk requests and help every employee find documents.</li>
+          <li>Replaced paper and email purchase requests with a Power Apps and Power Automate approval system, making approvals over 75% faster, and cut onboarding turnaround by 35% with an automated workflow; now leading a Claude Code project to automate onboarding and offboarding end to end.</li>
         </ul>
+        <div class="tags"><span class="tag">SharePoint Online</span><span class="tag">Copilot</span><span class="tag">Copilot Studio</span><span class="tag">Purview</span><span class="tag">Power Platform</span><span class="tag">Claude Code</span></div>
       </div>
       <div class="item reveal">
         <div class="when">Apr 2022 — Feb 2025</div>
         <h3>SharePoint &amp; Power Platform Engineer</h3>
         <div class="org">Tech Mahindra, client Ernst &amp; Young · Remote</div>
+        <p class="ctx">Supported SharePoint, Power Platform and Azure services on the Ernst &amp; Young account, working in Agile teams through ServiceNow.</p>
         <ul>
-          <li>Supported SharePoint and Power Platform for 1,000+ users across the client's business units.</li>
-          <li>Migrated 3 TB of network drives to SharePoint Online with SPMT and Mover, keeping metadata.</li>
-          <li>Analyzed Azure usage and put optimizations in place that cut cloud spend by 25%.</li>
-          <li>Trained 50+ site owners and set retention labels for legal and HR records, cutting permission tickets by 40%.</li>
+          <li>Supported SharePoint and Power Platform services for 1,000+ users across the client's business units, designing intranet sites, hub associations and permission models for departmental needs.</li>
+          <li>Led the migration of 3 TB of network drive content to SharePoint Online with SPMT and Mover, preserving metadata so documents stayed searchable and organized.</li>
+          <li>Analyzed Azure resource utilization and put data-driven optimizations in place, reducing the client's cloud spend by 25%.</li>
+          <li>Trained 50+ site owners on permissions and governance and set retention labels and lifecycle policies for legal and HR records, cutting permission-related tickets by over 40%.</li>
         </ul>
+        <div class="tags"><span class="tag">SharePoint Online</span><span class="tag">Power Apps</span><span class="tag">Azure</span><span class="tag">SPMT · Mover</span><span class="tag">ServiceNow</span></div>
       </div>
       <div class="item reveal">
         <div class="when">Feb 2022 — Apr 2022</div>
         <h3>SharePoint &amp; IT Systems Administrator (contract)</h3>
         <div class="org">Orlando Corporation; Quantum Lifecycle Partners · Ontario</div>
+        <p class="ctx">Two short contracts running SharePoint and Microsoft 365 for Ontario businesses as Global Administrator.</p>
         <ul>
-          <li>Global Administrator for SharePoint and Microsoft 365 tenants.</li>
-          <li>Resolved Tier 3/4 escalations with Microsoft Premier Support, including a sync issue affecting 400+ users.</li>
-          <li>Deployed Intune device management, identity and access, and DLP policies.</li>
-          <li>Built a Power Automate contract approval workflow that cut processing time by 35%.</li>
+          <li>Managed SharePoint and Microsoft 365 tenants as Global Administrator, keeping platform configuration and security standards consistent.</li>
+          <li>Resolved Tier 3 and 4 escalations with Microsoft Premier Support, including a SharePoint Online sync issue affecting 400+ users.</li>
+          <li>Deployed mobile device management, identity and access, and DLP policies with Intune and Azure AD to protect company data.</li>
+          <li>Built a Power Automate contract approval and archiving workflow that cut contract processing time by 35%.</li>
         </ul>
+        <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Intune</span><span class="tag">Azure AD</span><span class="tag">Power Automate</span></div>
       </div>
       <div class="item reveal">
         <div class="when">Dec 2018 — Jan 2022</div>
         <h3>Deputy Manager, Cloud Specialist</h3>
         <div class="org">Grasim Industries (Aditya Birla Group) · Mumbai</div>
+        <p class="ctx">Ran the SharePoint and Microsoft 365 service for 5,000+ users at a flagship Aditya Birla Group company, leading a small administration team.</p>
         <ul>
-          <li>Owned the SharePoint and Microsoft 365 service for 5,000+ users and led a team of 2-3 administrators.</li>
-          <li>Rolled out MFA, Conditional Access and DLP across Microsoft 365.</li>
-          <li>Automated licence assignment for 200+ new hires a quarter, cutting setup time by 50%.</li>
-          <li>Ran workshops for 50+ employees on secure SharePoint and Teams use, cutting permission tickets by 35%.</li>
+          <li>Owned the SharePoint and Microsoft 365 service for 5,000+ users, covering licensing, provisioning and compliance through Azure Active Directory, and led a team of 2-3 administrators.</li>
+          <li>Rolled out Multi-Factor Authentication, Conditional Access and DLP policies across Microsoft 365 to protect corporate data.</li>
+          <li>Automated licence assignment for 200+ new hires a quarter, cutting manual setup time by 50%, and consolidated underused Teams and SharePoint sites.</li>
+          <li>Ran workshops for 50+ employees on secure SharePoint and Teams practices, reducing permission-related tickets by 35%.</li>
         </ul>
+        <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Azure AD</span><span class="tag">MFA · Conditional Access</span><span class="tag">Intune</span><span class="tag">Team leadership</span></div>
       </div>
       <div class="item reveal">
         <div class="when">Jun 2016 — Mar 2018</div>
         <h3>SharePoint Administrator</h3>
         <div class="org">Lumen21 · Navi Mumbai</div>
+        <p class="ctx">Administered Office 365 and SharePoint while moving users and content from on-premises servers to the cloud.</p>
         <ul>
-          <li>Administered Office 365: Exchange Online, SharePoint Online, Teams and OneDrive.</li>
+          <li>Administered Office 365 services including Exchange Online, SharePoint Online, Teams and OneDrive for business users.</li>
           <li>Migrated 150+ mailboxes from on-premises Exchange to Exchange Online with zero downtime.</li>
-          <li>Supported SharePoint 2010 to 2013 and SharePoint Online migrations, plus OneDrive migrations.</li>
-          <li>Automated user provisioning, licensing and reporting with PowerShell.</li>
+          <li>Supported SharePoint 2010 to 2013 and SharePoint Online migrations, along with OneDrive migrations.</li>
+          <li>Automated user provisioning, licence management and reporting with PowerShell scripts.</li>
         </ul>
+        <div class="tags"><span class="tag">Office 365</span><span class="tag">Exchange Online</span><span class="tag">SharePoint</span><span class="tag">PowerShell</span></div>
       </div>
       <div class="item reveal">
         <div class="when">Nov 2013 — Jun 2016</div>
         <h3>Technical Consultant</h3>
         <div class="org">Wipro · Navi Mumbai</div>
+        <p class="ctx">Supported on-premises SharePoint farms for enterprise clients, from installation to disaster recovery.</p>
         <ul>
-          <li>Ran SharePoint on-premises farms at 99.9% uptime: installs, upgrades and patching.</li>
-          <li>Ran nightly backups and quarterly disaster recovery tests.</li>
-          <li>Audited permissions for 200+ site collections under role-based access control with Active Directory.</li>
-          <li>Fixed search indexing and content database bottlenecks, making pages load 30% faster.</li>
+          <li>Administered SharePoint on-premises farms at 99.9% uptime, handling installations, upgrades and patching.</li>
+          <li>Ran nightly backups and quarterly disaster recovery tests so content could always be restored.</li>
+          <li>Audited permissions for 200+ site collections under role-based access control integrated with Active Directory.</li>
+          <li>Resolved search indexing and content database bottlenecks, improving page load times by 30%.</li>
         </ul>
+        <div class="tags"><span class="tag">SharePoint Server</span><span class="tag">Active Directory</span><span class="tag">Backup · DR</span></div>
       </div>
     </div>
   </div>
